@@ -167,3 +167,64 @@ tags:
 - **A**: Adjectives 형용사
 - **A**: Adverbs 부사
 - 전치사는 노트테이킹 후순위
+
+## DI
+
+- 분석시간 25s
+- 비프 이후 40s 동안 설명 (30s 이상은 설명해야함)
+- 라인,바,파이 차트, 지도, 순서도, 평면도, 사진, 도표
+- 추세/패턴에 집중
+  - 숫자가 올라가는지, 내려가는지
+  - 소수점 말 안해도 만점 가능
+
+```
+This Line/Bar/Pie graph or chart gives information about ...
+
+Fistly, from the picture, there appears to be up/down/flat/fluctuating patterns/trends
+with the highest no. ... which is ...
+but the lowest no. ... which is ...
+
+It is clear that there is an important relationship between ... and ...
+(The items include ..., ..., and ...)
+(Some important items include countries like ..., ..., and ..., and then, ..., ...)
+
+In conclusion, this graph talks about ...
+(Finally, this shows meaningful insights on ...)
+```
+
+```
+This Diagram/Flowchart/Map/Floor plan/Photo/Table gives information about ...
+
+In the middle of the picture, there is ... (which is in ... color)
+On the left side of the picture, there is ... (which is in ... color)
+On the right side of the picture, there is ... (which is in ... color)
+
+At the top of the picture, there is ... (which is in ... color)
+At the bottom of the picture, there is ... (which is in ... color)
+(The items include ...)
+
+(In conclusion, this picture talks about ...)
+(Finally, this shows meaningful insights on ...)
+```
+
+## RTL
+
+- 오디오를 듣는 동안 필기하기 (익숙한 단어 위주로, 줄임말 활용, 스펠링 이상해도 괜찮음)
+- 필기 마무리 시간은 단 10s
+- 최대 40s 동안 강의 내용 말하기
+- 최소 30s
+
+```
+The lecture is mainly about ...
+
+In the beginning, the speaker says/mentions that ...
+Here, the speaker also highlights,emphasizes that ...
+
+It is clear that there is an important relationship between ... and ...
+(The items include ...)
+
+In conclusion, ... are important.
+(In conclusion, ... will continue to impact the future.)
+```
+
+## ASQ
