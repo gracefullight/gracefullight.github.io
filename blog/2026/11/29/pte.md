@@ -28,7 +28,7 @@ tags:
   - 템플릿
 - **ASQ**: Answer Short Question
   - 기출 참조
-  - 스피킹과 리스닝에 조금 기여
+  - 리스닝에 기여
 - **SWT**: Summarize Written Text
   - 10m 내에 읽고 요약하기
   - 리딩 조금, 라이팅에 기여
@@ -228,3 +228,7 @@ In conclusion, ... are important.
 ```
 
 ## ASQ
+
+- 한 번은 기출을 훑어보고, 오디오 영상듣고 정답 말하기 1번
+- 3s 안에 답 못하거나 틀린 것은 오답노트 다시 시도
+- 첫 발음이 꼬이면 다시 말해도 됨
