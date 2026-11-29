@@ -77,3 +77,49 @@ tags:
 - **WFD**: **Write from Dictation**
   - 7s 준비
   - 오디오 듣고, 바로 적기
+
+## 우선순위
+
+### 1순위
+
+> 당연히 해야하는 것
+
+- Describe Image (DI)
+- Retell Lecture (RL)
+- Summarize Written Text (SWT)
+- Summarize Spoken Text (SST)
+- Highlight Incorrect Words (HIW)
+- Write From Dictation (WFD)
+- Repeat Sentence (RS)
+
+### 2순위
+
+> 어렵지만 중요한 것
+
+- Essay (WE)
+- Summarize Group Discussion (SDS)
+- Respond to a Situation (RTAS)
+- Drop-down: Fill in the Blanks (Drop-down FIB)
+
+### 3순위
+
+> 어느정도 중요한 것
+
+- Read Aloud (RA)
+- Drag-and-Drop: Fill in the Blanks (Drag-and-Drop FIB)
+- Listening Fill in the Blanks (LFB)
+
+### 4순위
+
+> 어렵지 않고, 덜 중요한 것
+
+- Answer Short Question (ASQ)
+- Re-order Paragraphs (RP)
+
+### 5순위
+
+> 많이 어렵고, 덜 중요한 것
+
+- Reading Multiple Choice Questions (RMCQ)
+- Listening Multiple Choice Questions (LMCQ)
+  - 아무리 자신 있다고 해도 풀지말고 찍자. WFD 시간 없음.
