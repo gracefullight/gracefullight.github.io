@@ -13,7 +13,7 @@ tags:
 
 - **RA**: **Read Aloud**
   - 비프음 뒤 3s 안에 말해야함
-  - 스피킹과 리딩에 기여
+  - 스피킹에 기여
 - **RS**: **Repeat Sentence**
   - 노트테이킹 취향
   - 스피킹과 리스닝에 기여
@@ -31,7 +31,7 @@ tags:
   - 리스닝에 기여
 - **SWT**: Summarize Written Text
   - 10m 내에 읽고 요약하기
-  - 리딩 조금, 라이팅에 기여
+  - 리딩 많이 기여, 라이팅에 기여
 - **WE**: Write Essay
   - 20m 내에 200-300단어 쓰기
   - 템플릿
@@ -250,4 +250,45 @@ Furthermore, ${3rd} also adds to the conversation, saying ${details}.
 
 Collectively, they share certain aspects and differ over ${shared & opposing point},
 Ultimately, they propose ${takeaway / next step / forward-looking idea / suggestions}
+```
+
+## RTAS
+
+- 상황 설명을 듣고 읽은 뒤, 말로 답하기
+- 10s 준비, 삐 소리 이후 바로 말하기
+- 30s 이상 빠르고 자연스럽게 말하는 것 중요
+- 40s 꽉 채우며 적당한 속도에 좋은 유창성으로하는 게 현실적
+- 머뭇거리거나 더듬으면 감점
+- 상대방에 따라 톤 맞추기
+
+```
+A: Address 인사
+B: Background 상황 한줄 배경 설명 (문제 읽기)
+C: Concern 문제나 이슈가 뭔지 설명하지 (문제 제기)
+  - 키워드 2-3개 상상하여 노트테이킹
+D: Direction 해결책이나 다음 단계 제안 (해결 방향)
+  - 키워드 2-3개 상상하여 노트테이킹
+E: End on Goodwill 감사 인사로 긍정적 마무리
+```
+
+## SWT
+
+- 지문을 읽고, 핵심 내용을 포함한 한 문장 요약 작성
+- 최대 300단어, 10m 내
+- 단어 수 5-75 단어
+- 정확히 한 문장
+- 연결어 적절히 사용 (and, therefore, furthermore, although, because, however, whereas. consequently)
+- 문법 정확성, 어휘 적절성
+- 문장을 복사해서 *불필요 정보를 제거*하고 *자연스럽고 논리적*으로 약간 변형
+
+```
+1. 정확히 읽기
+  - 300단어 지문에서 핵심 내용 전부와 아이디어 간 관계 파악
+  - 3,4개 문장을 조합/패러프레이즈
+2. 구조 잡기
+  - 연결어 사용하여 자연스럽게 흐르는 한 문장
+  - 지문을 완전히 이해했다는걸 보여줘야함
+3. 불필요한 정보 제거
+4. 최종 점검
+  - 단어 수, 문법, 문장 하나
 ```
