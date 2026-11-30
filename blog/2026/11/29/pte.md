@@ -232,3 +232,21 @@ In conclusion, ... are important.
 - 한 번은 기출을 훑어보고, 오디오 영상듣고 정답 말하기 1번
 - 3s 안에 답 못하거나 틀린 것은 오답노트 다시 시도
 - 첫 발음이 꼬이면 다시 말해도 됨
+
+## SGD
+
+- 누가 무엇을 말했는지 중요하지 않음
+- 침착하고 안정된 속도로 말하기
+- 실수 고치지 말고, 같은 내용 반복하지 말기
+- 1번 화자, 2번 화자, 3번 화자 말하고 순서가 섞이는 패턴
+
+```
+The speakers are examining ${main subject}.
+
+To begin with, ${1st} notes that ${details}.
+In response to this, ${2nd} mainly argues {details}.
+Furthermore, ${3rd} also adds to the conversation, saying ${details}.
+
+Collectively, they share certain aspects and differ over ${shared & opposing point},
+Ultimately, they propose ${takeaway / next step / forward-looking idea / suggestions}
+```
