@@ -59,6 +59,7 @@ tags:
 - **SST**: Summarize Spoken Text
   - 10s 준비
   - 듣고, 노트테이킹하고, 10m 안에 적기
+  - 라이팅과 리스닝에 기여
 - **LFB**: Listening Fill in the Blanks
   - 듣고, 빈칸 받아 적기
   - 리스닝, 라이팅 기여
@@ -448,3 +449,107 @@ In conclusion, although *addressing environmental pollution can be challenging a
 | **increase** | **grow**, rise, expand, surge, accelerate, boost |
 | **enable** (\~을 가능하게 하다) | **ensure**, allow |
 | **improve** | **enhance**, **develop**, **strengthen** |
+
+## Grammar
+
+### Who/Whom
+
+- She spoke to a man whom he presumed to be the CEO. (She spoke to him)
+- This is the person whom I told you about. (This is him)
+- Matthew is the guy with whom I'm traveling. (Matthew is him)
+- To whom were you talking. (Were you talking to him)
+
+### Either/Whether/Neither
+
+- *Either* pay the price now *or* in the future.
+- *Whether* you pay me now *or* later **is** up to you.
+- *Neither* the government *nor* your friends can save you from poverty.
+
+### Although/Even though/Despite
+
+- *Although* the weather **was** cold, there were many people at the beach.
+- *Even though* the weather **was** cold, there were many people at the beach.
+- *Despite* the cold weather, there were many people at the beach.
+
+### Consequently/Nevertheless
+
+- He was broke; *consequently*, he moved into his parents' home. (결국)
+- The test was very challenging; *nevertheless*, I got each 79+ (그럼에도 불구하고)
+
+## SST
+
+- 60\~90s를 집중해서 들어야함. 한 번만 재생.
+- 10m 내로 50\~70 단어로 요약하기
+- 강의의 주요 포인트를 빠짐없이 포함하고, while, in addition, therefore 같은 연결어로 잇기
+- 메세지를 정화하게 이해하고 반영, 관련성 없는 예시나 중요하지 않은 정보는 제외
+- 스펠링 체크
+- 노트테이킹 필요 (정확한 키워드, 명사, 동사, 핵심구문)
+
+```
+The lecture explains ..., showing that ... and ... are connected.
+It highlights ..., while ... adds another significant point.
+In addition, ... is discussed as a key factor.
+There fore, the speaker concludes with an emphasis on ....
+```
+
+## LFIB
+
+- 타이핑으로 노트테이킹
+- Plurals, Past tense, verb-ing, adverbs 유의하기
+- 시작 전 빈칸 사이의 간격을 체크하자.
+- 스펠링 오답노트
+- 빠르게 풀어서 WFD 시간을 벌어야한다.
+
+## HIW
+
+- 리딩 점수에 임팩트
+- 다르게 들리는거에 하이라이트
+
+## WFD
+
+1. stu ar exp main exl atten records
+2. Students are expected to maintain an excellent attendance attendence records record.
+3. Students are expected to maintain an excellent attendance record.
+
+- 빠르게 노트
+- 수정
+- 노트 지우고 제출
+- Student's essays / Students' essays / Students essays 문장에서 유추해야함.
+- 정답을 너무 빨리 확인하지말고 기억을 꺼내는 연습 필요, 예전에 틀린 문제 복습 필요.
+- 일반 과목명은 소문자, 공식 과목/학과명은 대문자
+  - I study mathematics.
+  - I am studying Mathematics and History this semester.
+  - the Department of Chemistry.
+- 직함 이름은 대문자
+  - Professor Smith
+  - President Trump
+  - Dr Brown
+  - Prime Minister Albanese
+- 가족 호칭을 이름처럼 부를 때 대문자
+  - thanks, Mom.
+  - Can you help me, Grandma?
+- 공식 행사명은 대문자
+  - Winter Olympics
+  - Spring Festival
+- 특정 지역명 대문자
+  - South Korea
+  - Western Australia
+  - the Middle East
+- 일반적이면 소문자지만 천문학적 천체면 대문자
+  - Earth orbits the Sun.
+  - The sun is shining.
+  - The moon looks beautiful tonight.
+- 정부 기관 공식만 대문자
+  - Department of Home Affairs
+  - the Australian Federal Police
+- 역사적 시대/사건
+  - 일반은 소문자
+    - ancient times
+    - We are living in the modern era
+  - 공식은 대문자
+    - the Renaissance
+    - the World War II
+    - the Middle Ages
+    - the Industrial Revolution
+- 인터넷/웹은 대소문자 다 가능
+- 마이크를 가까이 붙히고, 끝을 바깥쪽으로 돌리기
