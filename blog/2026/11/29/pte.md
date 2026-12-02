@@ -295,7 +295,7 @@ E: End on Goodwill 감사 인사로 긍정적 마무리
 
 ## WE
 
-- 200~300 단어 사이 (240~260단어)
+- 200\~300 단어 사이 (240\~260단어)
 - 질문에 정확하게 답하고, 유연하게 대응
 - SWT 시에 제출 전에 템플릿 써놓고 잘라내기하면 엣세이에서 붙혀넣기 가능
 
@@ -308,7 +308,7 @@ In this essay, ....
 
 First of all, I believe that ... because .... For example, .... Moreover, ..., which ....
 
-On the other hand, this issue can lead to debate. ... because .... 
+On the other hand, this issue can lead to debate. ... because ....
 In some cases, ... because .... However, I do not consider these counter-arguments outweigh the main advantages of ....
 Overall, ....
 
@@ -319,6 +319,60 @@ In conclusion, although ..., I hold the view that ....
 - Another example is that ....
 - This is because ....
 ```
+
+#### Ideas: Restoration
+
+```mermaid
+flowchart LR
+  Q[Restoration vs modern housing]
+  Q --> A[Advantages]
+  Q --> D[Disadvantages]
+  A --> A1[Cultural heritage]
+  A --> A2[Tourism]
+  A --> A3[Environment]
+  A --> A4[Education]
+  A --> A5[Aesthetics]
+  D --> D1[Housing shortage]
+  D --> D2[High cost]
+  D --> D3[Limited function]
+  D --> D4[Slower development]
+  D --> D5[Unequal spending]
+```
+
+| Side | Point | Example |
+| - | - | - |
+| ✅ Advantage | Preserves cultural heritage | Pyramids show a country's traditions |
+| ✅ Advantage | Boosts tourism | Paris / Eiffel Tower attract global visitors |
+| ✅ Advantage | Environmental benefits | Restoration uses fewer materials than new builds |
+| ✅ Advantage | Educational value | Students visit sites to understand the past |
+| ✅ Advantage | Aesthetic value | Colosseum makes Rome more attractive |
+| ❌ Disadvantage | Housing shortage | Growing populations need more apartments |
+| ❌ Disadvantage | High cost | Repairing old structures can cost more than new ones |
+| ❌ Disadvantage | Limited functionality | May lack elevators or insulation |
+| ❌ Disadvantage | Slower urban development | Cities struggle to expand for growing populations |
+| ❌ Disadvantage | Unequal resource allocation | Money might neglect education or healthcare |
+
+#### Sample 7.0
+
+> More and more countries spend large amounts of money on the restoration of buildings instead of on modern housing. To what extent do you agree or disagree with this analysis? Support your writing with its advantages or disadvantages.
+
+Nowadays, the restoration of buildings and housing development are widely discussed and influences many aspects of our lives, including tourism, housing costs, and our everyday life. It has often been suggested that in the modern era, large amounts of money should be spent on restoring historic architecture, while others argue that such investments should be made in modern housing. In this essay, I will explain to what extent I agree with this analysis by examining its advantages and disadvantages.
+
+First of all, I believe that the main advantage of restoring historical constructions is cultural heritage preservation because it strengthens historical identity and national pride. For example, Paris maintains its unique city identity, which is recognised around the globe. Moreover, this positive brand results in tourism development that attracts numerous visitors each year.
+
+On the other hand, this issue can also lead to debate. The housing shortages around the world are unsustainable problems because of limited livable locations and increasing population growth. In some cities, such as Sydney, rents have become unaffordable and living standards have significantly reduced. However, I do not think these counter-arguments outweigh the main advantages of restoration of historical buildings. Overall, the reconstruction of valuable architecture encourages tourism, increases foreign revenue, and unites the country as a whole.
+
+In conclusion, although preserving traditional buildings can be expensive and inconvenient, I hold the view that it offers greater advantages for tourism, jobs, and economy. (235)
+
+#### Sample 8.0
+
+Nowadays, the restoration of buildings and housing development are widely discussed and influences many aspects of our lives, including tourism, housing costs, and our everyday life. It has often been suggested that in the modern era, large amounts of money should be spent on restoring historic architecture, while others argue that such investments should be made in modern housing. In this essay, I will explain to what extent I agree with this analysis by examining its advantages and disadvantages.
+
+First of all, I believe that the main advantage of restoring *historical buildings* is *the preservation of cultural heritage* because it strengthens *national identity and promotes a sense of pride among citizens*. For example, *Paris has successfully maintained many of its historic landmarks, which contribute greatly to its international reputation*. Moreover, *the conservation of these sites encourages tourism growth, attracting millions of visitors and generating significant economic benefits*.
+
+On the other hand, this issue can also lead to debate. *Housing shortages have become a serious challenge in many countries because of rapid population growth and increasing urbanisation*. In some cities, such as Sydney, *rising property prices and rental costs have made affordable housing difficult to obtain for many residents*. However, I do not think these counter-arguments outweigh the main advantages of *preserving historical buildings*. Overall, *restoration projects support tourism, create employment opportunities, and help maintain a nation's cultural identity*.
+
+In conclusion, although preserving traditional buildings can be expensive and *may slow some housing developments*, I hold the view that it offers *substantial advantages for tourism, employment, and economic development*. (260)
 
 ### Problem & Solution
 
@@ -336,13 +390,61 @@ Overall, ....
 In conclusion, although ..., I hold the view that ....
 ```
 
+#### Ideas: Pollution
+
+```mermaid
+flowchart TB
+  P[Pollution]
+  P --> P1[Air]
+  P --> P2[Water]
+  P --> P3[Plastic]
+  P1 --> S1[Strict environmental laws]
+  P2 --> S1
+  P3 --> S2[Improve waste management]
+  P3 --> S3[Promote sustainable alternatives]
+  S1 --> O[Better health and ecosystems]
+  S2 --> O
+  S3 --> O
+```
+
+| Type | Problem | Example | Solution | Example |
+| - | - | - | - | - |
+| Air | Harms human health, especially in cities | People in big cities suffer from breathing problems | Strict environmental laws | Ban dumping waste into rivers; control emissions |
+| Water | Contaminates health and ecosystems | Some regions lack clean drinking water | Strict environmental laws | Control industrial waste and emissions |
+| Plastic | Contaminates the food chain and health | Oceans filled with microplastic | Waste management + eco alternatives | Korea recycling culture; biodegradable packaging |
+
+#### Sample 7.0
+
+> The world's governments and international organizations confront a multitude of global problems. Which do you think is the most pressing problem for the inhabitants of our planet and give the solution?
+
+Nowadays, global environmental problems are widely discussed and influence many aspects of our lives, including nature, public health, and daily life. It has often been suggested that in the modern era, the world's governments and international organizations confront a multitude of global problems, and effective solutions are needed. In this essay, I will explain why pollution is the most pressing problem and suggest some possible solutions.
+
+First of all, I believe that pollution is the most serious problem because it impacts human health and the natural environment. For example, air pollution harms people's well-being, especially in large cities such as ..., where residents suffer from respiratory diseases. Moreover, water pollution damages both humans and ecosystems, making it difficult for people to access clean drinking water.
+
+To further address this issue, several solutions can be implemented. We must replace fossil fuels with renewable energy because this would reduce the carbon emissions. For instance, solar and wind power are cleaner alternatives to coal and oil. In some cases, regulations on toxic emissions are needed because companies would then reduce harmful emissions from industries and motor vehicles. These solutions can effectively reduce the problem and improve outcomes. Overall, public awareness and education would encourage people to reduce energy consumption.
+
+In conclusion, although fixing pollution problems is not easy, I hold the view that the recommended solutions will make a dramatic impact on our society if governments and citizens cooperate in the long run. (244)
+
+#### Sample 8.0
+
+Nowadays, global environmental problems are widely discussed and influence many aspects of our lives, including nature, public health, and daily life. It has often been suggested that in the modern era, the world's governments and international organizations confront a multitude of global problems, and effective solutions are needed. In this essay, I will explain why pollution is the most pressing problem and suggest some possible solutions.
+
+First of all, I believe that pollution is the most serious problem because it *poses a significant threat to* human health and the natural environment. For example, air pollution *undermines* public well-being, especially in large cities such as ..., where residents suffer from respiratory diseases. Moreover, water pollution *threatens both human communities and ecosystems*, making it difficult for people to access clean drinking water.
+
+To further address this issue, several solutions can be implemented. *Governments should* replace fossil fuels with renewable energy because this would *significantly* reduce carbon emissions. For instance, solar and wind power are cleaner alternatives to coal and oil. In some cases, *stricter* regulations on toxic emissions are *required* because companies would then reduce harmful emissions from industries and motor vehicles. These solutions can effectively reduce the problem and improve outcomes. Overall, *environmental awareness and public education* would encourage *individuals* to reduce energy consumption.
+
+In conclusion, although *addressing environmental pollution can be challenging and costly*, I hold the view that the *proposed* solutions will make a dramatic impact on our society *provided that* governments and citizens cooperate in the *long term*. (250)
+
+- 부사를 좀 더 씀
+- 더 고급 어휘를 씀
+
 ### Paraphrasing
 
 | Verb | Paraphrases |
-| --- | --- |
+| - | - |
 | **provide** (제공하다) | **offer**, **facilitate** (가능하게 하다), give, supply (goods), deliver (services/results) |
-| **lead to** (~로 이어지다/초래하다) | **result in**, **encourage** (권장/장려하다), **promote** (권장/장려하다), cause, drive (~되도록 만들다), boost (크게 만들다), trigger (촉발시키다) |
+| **lead to** (\~로 이어지다/초래하다) | **result in**, **encourage** (권장/장려하다), **promote** (권장/장려하다), cause, drive (\~되도록 만들다), boost (크게 만들다), trigger (촉발시키다) |
 | **reduce** | **weaken** (약하게 만든다), **limit** (제한하다), lower, hinder (방해하다), impair (손상 시키다), undermine (약화시키다), disrupt (방해하다), diminish (줄어들다) |
 | **increase** | **grow**, rise, expand, surge, accelerate, boost |
-| **enable** (~을 가능하게 하다) | **ensure**, allow |
+| **enable** (\~을 가능하게 하다) | **ensure**, allow |
 | **improve** | **enhance**, **develop**, **strengthen** |
