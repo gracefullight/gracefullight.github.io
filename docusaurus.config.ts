@@ -199,6 +199,14 @@ const config: Config = {
       apiKey: "ed845a181b33267d7d7f830674259972",
       appId: "RFS69RSYOJ",
       indexName: "gracefullight",
+      // English became the default locale, so it no longer lives under /en/.
+      // Strip that prefix from any index record still using the old scheme.
+      // The option's type says string, but its validator also takes a RegExp
+      // (a string is escaped, so it cannot be anchored to the start).
+      replaceSearchResultPathname: {
+        from: /^\/en\// as unknown as string,
+        to: "/",
+      },
     },
     colorMode: {
       defaultMode: "light",
