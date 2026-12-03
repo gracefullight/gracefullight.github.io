@@ -146,6 +146,7 @@ const config: Config = {
       },
     ],
     require.resolve("./src/plugins/lazy-copy-markdown.ts"),
+    require.resolve("./src/plugins/legacy-en-redirects.ts"),
     [
       require.resolve("./src/plugins/metadata-home-blog.ts"),
       {
