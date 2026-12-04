@@ -3,6 +3,7 @@ import type { HeroSceneState } from "./hero-scene";
 
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import { useEffect, useRef, useState } from "react";
+import HeroRays from "./hero-rays";
 import HomeIcon from "./home-icon";
 import { profile } from "./profile-data";
 import styles from "./styles.module.css";
@@ -126,6 +127,7 @@ export default function Hero() {
 
   return (
     <section className={styles.hero} ref={sectionRef}>
+      <HeroRays />
       <div className={styles.heroIntro}>
         <h1>
           Eunkwang
