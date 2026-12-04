@@ -1,0 +1,116 @@
+/* Large screens show the TOC as a Line Sidebar fixed at the viewport's right
+   edge; smaller screens keep the stock Docusaurus TOC. Toggled in CSS only so
+   SSR markup is identical and nothing shifts on hydration. */
+.lineSidebar {
+  display: none;
+}
+
+@media (min-width: 1440px) {
+  .original {
+    display: none;
+  }
+
+  /* At >=1440px Infima's container is 1320px wide and centered, so the TOC
+     column (col--2) starts at 50% + 440px. Start the sidebar at or right of
+     that column's 16px gutter so it never overlaps the article. */
+  .lineSidebar {
+    position: fixed;
+    top: calc(var(--ifm-navbar-height) + 2rem);
+    right: 24px;
+    z-index: 1;
+    display: block;
+    width: min(320px, calc(50% - 480px));
+    transition:
+      opacity 200ms ease-out,
+      visibility 200ms;
+  }
+
+  .lineSidebar[data-over-footer] {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+/* Leaves room below for the floating chat button (bottom-right). */
+.nav {
+  /* Let the list take its natural height so its padding scrolls too. */
+  align-items: flex-start;
+  max-height: calc(100dvh - var(--ifm-navbar-height) - 2rem - 7rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Fade the clipped edges of a long, scrolling list. */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 12px,
+    #000 calc(100% - 24px),
+    transparent
+  );
+}
+
+.nav :global(.line-sidebar__list) {
+  flex: 1;
+  min-width: 0;
+  padding: 12px var(--max-shift) 24px 0;
+}
+
+.nav :global(.line-sidebar__item::before) {
+  inset: calc(var(--item-gap) / -2) 0;
+}
+
+.nav :global(.line-sidebar__marker) {
+  top: calc(var(--font-size) * 0.65);
+  transform: scaleX(calc(0.7 + var(--effect, 0) * 0.5));
+}
+
+.nav :global(.line-sidebar__link) {
+  display: block;
+  font-size: var(--font-size);
+  line-height: 1.3;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+.nav :global(.line-sidebar__link:focus-visible) {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.nav :global(.line-sidebar__label) {
+  display: flex;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.nav :global(.line-sidebar__text) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.nav :global(.line-sidebar__index) {
+  flex-shrink: 0;
+  width: 1.7em;
+  margin-right: 0;
+}
+
+/* Sub-items align with the parent text plus an indent. */
+.nav :global(.line-sidebar__item--sub .line-sidebar__label) {
+  padding-left: calc(1.7em * 0.85 + 0.75em);
+  font-size: 0.95em;
+}
+
+.nav :global(.line-sidebar__item--sub .line-sidebar__marker) {
+  width: calc(var(--marker-length) * 0.6);
+}
+
+.nav :global(.line-sidebar__link--active) {
+  font-weight: var(--ifm-font-weight-semibold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav :global(.line-sidebar__label) {
+    transform: none;
+  }
+}

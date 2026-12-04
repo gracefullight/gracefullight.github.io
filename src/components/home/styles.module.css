@@ -81,6 +81,28 @@
   background: var(--home-ground);
 }
 
+/* Decorative Side Rays layer: behind the intro and the scene, never
+   interactive. */
+.heroRays {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  animation: heroRaysIn 1200ms ease-out both;
+}
+
+@keyframes heroRaysIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroRays {
+    animation: none;
+  }
+}
+
 .heroIntro {
   position: absolute;
   top: 21%;
