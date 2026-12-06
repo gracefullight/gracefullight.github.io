@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkgracefullight_github_io)?globalThis.webpackChunkgracefullight_github_io:globalThis.webpackChunkgracefullight_github_io=[]).push([[13192],{13192(i,h,a){a.d(h,{createArchitectureServices:()=>e.S});var e=a(84549);a(80184)}}]);

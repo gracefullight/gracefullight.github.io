@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkgracefullight_github_io)?globalThis.webpackChunkgracefullight_github_io:globalThis.webpackChunkgracefullight_github_io=[]).push([[81903],{1912(a){a.exports=JSON.parse('{"blogBasePath":"/ko/","blogTitle":"Blog","authorsListPath":"/ko/authors"}')}}]);
