@@ -659,7 +659,7 @@ export function createPropModels(context: ModelContext) {
 
   function buildMug() {
     const mug = new THREE.Group();
-    mug.position.set(-0.52, DESK_TOP, 0.8);
+    mug.position.set(-0.57, DESK_TOP, 0.72);
     mug.rotation.y = 2.3;
     mug.scale.setScalar(SCENE_SCALE);
     contact(mug, 0.062);
@@ -700,9 +700,9 @@ export function createPropModels(context: ModelContext) {
         new THREE.Vector3(0.047, 0.019, 0),
         new THREE.Vector3(0.037, 0.021, 0),
       ]);
-      const shape = new THREE.TubeGeometry(path, 40, 0.0052, 12);
+      const shape = new THREE.TubeGeometry(path, 40, 0.0046, 12);
       // A strap, not a wire: wider than it is thick.
-      shape.scale(1, 1, 1.9);
+      shape.scale(1, 1, 1.45);
       return shape;
     });
     mesh(mug, handle, glaze);

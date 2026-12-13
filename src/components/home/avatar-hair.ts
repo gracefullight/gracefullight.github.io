@@ -1,7 +1,7 @@
 import type { ModelContext, Point } from "./scene-primitives";
 
 import * as THREE from "three";
-import { headPoint, heightAt } from "./avatar-head";
+import { headPoint, heightAt } from "./avatar-skull";
 import { smoothstep } from "./scene-primitives";
 
 /** Hairline height by angular distance from the face's midline (in turns). */
