@@ -11,6 +11,8 @@ import { createMouseModel } from "./vertical-mouse";
 import { createWorkstationModel } from "./workstation-model";
 
 export type HeroSceneState = {
+  /** The page's colour theme; the ground shadow is tinted to match. */
+  dark: boolean;
   pointerX: number;
   pointerY: number;
   typing: number;
@@ -23,6 +25,15 @@ export type HeroSceneOptions = {
   /** Fires as streamed set dressing arrives, so a paused owner can redraw. */
   onAssetLoaded?: () => void;
 };
+
+/** Ground shadow strength per theme, and where it fades out (plane units). */
+const GROUND_SHADOW = {
+  centre: [-0.35, 0.1],
+  dark: 0.55,
+  gone: 2.25,
+  light: 0.1,
+  solid: 1.1,
+} as const;
 
 /** Its owner supplies the animation frame and size events. */
 export function createHeroScene(
@@ -77,6 +88,7 @@ export function createHeroScene(
   let pendingTyping = false;
   let lastTyping = 0;
   let state: HeroSceneState = {
+    dark: false,
     pointerX: 0,
     pointerY: 0,
     reducedMotion: false,
@@ -85,27 +97,29 @@ export function createHeroScene(
   const smoothed = { pointerX: 0, pointerY: 0 };
 
   scene.add(new THREE.HemisphereLight("#fff7e9", "#a7b5ad", 0.85));
+  // The page's light beam enters from the top right, so the key light sits up
+  // and to the right of the camera and throws shadows down and to the left.
   const key = new THREE.DirectionalLight("#fff2de", 2.6);
-  key.position.set(-3.5, 6, 5);
+  key.position.set(4.3, 9.2, 2.3);
   key.castShadow = true;
   const shadowResolution = window.innerWidth < 768 ? 1024 : 2048;
   key.shadow.mapSize.set(shadowResolution, shadowResolution);
-  key.target.position.set(0, 1.25, 0);
-  key.shadow.camera.left = -2.5;
-  key.shadow.camera.right = 2.5;
-  key.shadow.camera.top = 2.7;
-  key.shadow.camera.bottom = -2.3;
+  key.target.position.set(-0.3, 1.25, 0);
+  key.shadow.camera.left = -2.6;
+  key.shadow.camera.right = 2.6;
+  key.shadow.camera.top = 2.6;
+  key.shadow.camera.bottom = -2.6;
   key.shadow.camera.near = 0.5;
-  key.shadow.camera.far = 15;
+  key.shadow.camera.far = 18;
   key.shadow.normalBias = 0.008;
   key.shadow.bias = -0.0002;
   key.shadow.radius = 4;
   scene.add(key, key.target);
   const rim = new THREE.DirectionalLight("#e6f2ed", 1.6);
-  rim.position.set(4, 3, -3);
+  rim.position.set(-4, 3, -3.5);
   scene.add(rim);
   const fill = new THREE.DirectionalLight("#ffffff", 0.5);
-  fill.position.set(1, 3, 5);
+  fill.position.set(-2, 3, 5);
   scene.add(fill);
 
   const world = new THREE.Group();
@@ -119,9 +133,9 @@ export function createHeroScene(
     const context = shadowCanvas.getContext("2d");
     if (context) {
       const gradient = context.createRadialGradient(64, 64, 4, 64, 64, 64);
-      gradient.addColorStop(0, "rgba(45, 48, 39, 0.2)");
-      gradient.addColorStop(0.5, "rgba(45, 48, 39, 0.08)");
-      gradient.addColorStop(1, "rgba(45, 48, 39, 0)");
+      gradient.addColorStop(0, "rgba(16, 20, 17, 0.16)");
+      gradient.addColorStop(0.5, "rgba(16, 20, 17, 0.06)");
+      gradient.addColorStop(1, "rgba(16, 20, 17, 0)");
       context.fillStyle = gradient;
       context.fillRect(0, 0, 128, 128);
       const texture = new THREE.CanvasTexture(shadowCanvas);
@@ -142,10 +156,27 @@ export function createHeroScene(
       contact.castShadow = false;
       contact.receiveShadow = false;
     }
+    // Darker than either page ground, so the shadow never reads as a glow.
     const surface = new THREE.ShadowMaterial({
-      color: "#4d5c52",
-      opacity: 0.105,
+      color: "#101411",
+      opacity: GROUND_SHADOW.light,
     });
+    // The cast shadow dissolves with distance from the desk, well before it
+    // could reach the intro copy that shares the hero.
+    surface.onBeforeCompile = (shader) => {
+      shader.vertexShader = shader.vertexShader
+        .replace("void main() {", "varying vec2 vGround;\nvoid main() {")
+        .replace(
+          "#include <begin_vertex>",
+          "#include <begin_vertex>\nvGround = position.xy;",
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace("void main() {", "varying vec2 vGround;\nvoid main() {")
+        .replace(
+          "opacity * ( 1.0 - getShadowMask() )",
+          `opacity * ( 1.0 - getShadowMask() ) * ( 1.0 - smoothstep( ${GROUND_SHADOW.solid.toFixed(2)}, ${GROUND_SHADOW.gone.toFixed(2)}, length( vGround - vec2( ${GROUND_SHADOW.centre[0].toFixed(2)}, ${GROUND_SHADOW.centre[1].toFixed(2)} ) ) ) )`,
+        );
+    };
     materials.add(surface);
     const ground = mesh(
       world,
@@ -155,8 +186,9 @@ export function createHeroScene(
     );
     ground.rotation.x = -Math.PI / 2;
     ground.castShadow = false;
+    return surface;
   }
-  buildGround();
+  const groundShadow = buildGround();
 
   const figure = new THREE.Group();
   world.add(figure);
@@ -260,6 +292,9 @@ export function createHeroScene(
       pendingTyping = false;
     }
     const motion = state.reducedMotion ? 0 : 1;
+    groundShadow.opacity = state.dark
+      ? GROUND_SHADOW.dark
+      : GROUND_SHADOW.light;
     avatarAnimation.update(
       elapsed,
       motion,

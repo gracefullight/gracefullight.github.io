@@ -1,6 +1,7 @@
 import type { PointerEvent } from "react";
 import type { HeroSceneState } from "./hero-scene";
 
+import { useColorMode } from "@docusaurus/theme-common";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import { useEffect, useRef, useState } from "react";
 import HeroRays from "./hero-rays";
@@ -14,6 +15,7 @@ export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stateRef = useRef<HeroSceneState>({
+    dark: false,
     pointerX: 0,
     pointerY: 0,
     reducedMotion: false,
@@ -21,6 +23,8 @@ export default function Hero() {
   });
   const [ready, setReady] = useState(false);
   const baseUrl = useBaseUrl("/");
+  const { colorMode } = useColorMode();
+  stateRef.current.dark = colorMode === "dark";
 
   useEffect(() => {
     const section = sectionRef.current;
