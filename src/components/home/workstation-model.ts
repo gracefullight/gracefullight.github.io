@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { UP } from "./scene-primitives";
 import { createWorkstationTextures } from "./workstation-textures";
 export function createWorkstationModel(context: ModelContext) {
-  const { geometry, material, mesh, rounded, ring, rod, curve } = context;
+  const { geometry, material, mesh, rounded, ring, rod, curve, slab } = context;
   const { deskTop, deskFrame, laptopMetal, laptopDark, trackpad, screen } =
     context.surfaces;
   const typingKeys: { key: THREE.Object3D; side: number }[] = [];
@@ -39,7 +39,12 @@ export function createWorkstationModel(context: ModelContext) {
   }
 
   function buildStandingDesk(parent: THREE.Group) {
-    rounded(parent, deskTop, [0, 1.5, 0.51], [1.46, 0.055, 0.82]);
+    mesh(
+      parent,
+      slab("desk-top", 1.46, 0.82, 0.055, 0.075, 0.007),
+      deskTop,
+      [0, 1.5, 0.51],
+    );
     rounded(parent, deskFrame, [0, 1.425, 0.5], [1.22, 0.075, 0.09]);
     for (const side of [-1, 1]) {
       const x = side * 0.61;
@@ -83,11 +88,11 @@ export function createWorkstationModel(context: ModelContext) {
       parent,
       rubber,
       [
-        [-0.34, 1.825, 0.78],
-        [-0.4, 1.79, 0.81],
-        [-0.44, 1.6, 0.88],
-        [-0.41, 1.43, 0.91],
-        [-0.24, 1.4, 0.84],
+        [-0.265, 1.76, 0.767],
+        [-0.31, 1.745, 0.8],
+        [-0.36, 1.62, 0.87],
+        [-0.375, 1.5, 0.932],
+        [-0.3, 1.415, 0.9],
         [0.1, 1.41, 0.81],
       ],
       0.004,
@@ -111,7 +116,12 @@ export function createWorkstationModel(context: ModelContext) {
   }
 
   function buildLaptopStand(parent: THREE.Group) {
-    rounded(parent, laptopMetal, [0, 1.54, 0.72], [0.49, 0.018, 0.36]);
+    mesh(
+      parent,
+      slab("riser-foot", 0.49, 0.36, 0.014, 0.04, 0.003),
+      laptopMetal,
+      [0, 1.538, 0.72],
+    );
     for (const side of [-1, 1]) {
       const start = new THREE.Vector3(side * 0.21, 1.55, 0.62);
       const end = new THREE.Vector3(side * 0.21, 1.79, 0.79);
@@ -129,7 +139,11 @@ export function createWorkstationModel(context: ModelContext) {
     support.position.set(0, 1.8, 0.72);
     support.rotation.x = -0.12;
     parent.add(support);
-    rounded(support, laptopMetal, [0, 0, 0], [0.59, 0.018, 0.36]);
+    mesh(
+      support,
+      slab("riser-tray", 0.59, 0.36, 0.012, 0.04, 0.003),
+      laptopMetal,
+    );
     for (const side of [-1, 1]) {
       rounded(
         support,
@@ -156,10 +170,17 @@ export function createWorkstationModel(context: ModelContext) {
 
   function buildMagicKeyboard(parent: THREE.Group) {
     const keyboard = new THREE.Group();
-    keyboard.position.set(0, 1.542, 0.4);
+    // Authored large; scaled to a real compact keyboard, home row under the
+    // fingers.
+    keyboard.position.set(0.022, 1.534, 0.47);
+    keyboard.scale.setScalar(0.66);
     parent.add(keyboard);
     const keys = material("#f2f4f4", { clearcoat: 0.06, roughness: 0.7 });
-    rounded(keyboard, laptopMetal, [0, 0, 0], [0.65, 0.018, 0.245]);
+    mesh(
+      keyboard,
+      slab("keyboard-deck", 0.65, 0.245, 0.018, 0.028, 0.004),
+      laptopMetal,
+    );
     rounded(keyboard, trackpad, [0, 0.009, 0], [0.615, 0.002, 0.22]);
     const rows = [14, 14, 14, 13, 12];
     const keyRows: THREE.Object3D[][] = rows.map(() => []);
@@ -285,14 +306,25 @@ export function createWorkstationModel(context: ModelContext) {
     laptop.position.set(0, 1.825, 0.72);
     laptop.rotation.x = -0.12;
     parent.add(laptop);
-    rounded(laptop, laptopMetal, [0, 0, 0], [0.68, 0.022, 0.43]);
+    mesh(
+      laptop,
+      slab("laptop-base", 0.68, 0.43, 0.022, 0.03, 0.005),
+      laptopMetal,
+    );
     rounded(laptop, laptopDark, [0, 0.013, 0.045], [0.53, 0.005, 0.215]);
     buildLaptopBaseDetails(laptop);
     const lid = new THREE.Group();
     lid.position.set(0, 0.014, 0.2);
     lid.rotation.x = 0.2;
     laptop.add(lid);
-    rounded(lid, laptopMetal, [0, 0.205, 0], [0.68, 0.41, 0.021]);
+    // The lid is a thin shell: 6 mm at true scale.
+    const shell = mesh(
+      lid,
+      slab("laptop-lid", 0.68, 0.41, 0.012, 0.03, 0.004),
+      laptopMetal,
+      [0, 0.205, 0.0045],
+    );
+    shell.rotation.x = Math.PI / 2;
     rounded(lid, laptopDark, [0, 0.205, -0.012], [0.652, 0.382, 0.003]);
     rounded(lid, screen, [0, 0.208, -0.014], [0.625, 0.35, 0.002]);
     const editorTexture = artwork.editor();

@@ -6,11 +6,15 @@ type AvatarParts = {
   torso: THREE.Group;
   head: THREE.Group;
   figure: THREE.Group;
-  rightArm: { hand: THREE.Bone };
-  leftArm: { hand: THREE.Bone };
-  blinkingEyes: { aperture: THREE.Group; closed: THREE.Object3D }[];
+  rightArm: { hand: THREE.Object3D; fingers?: THREE.Object3D[] };
+  leftArm: { hand: THREE.Object3D; fingers?: THREE.Object3D[] };
+  /** Upper lids, hinged at each eye's centre. */
+  blinkingEyes: { lid: THREE.Object3D }[];
   typingKeys: { key: THREE.Object3D; side: number }[];
 };
+/** How far an upper lid swings down to meet the lower one, in radians. */
+export const LID_CLOSED = 0.84;
+
 export function createAvatarAnimation(parts: AvatarParts) {
   const { torso, head, figure, rightArm, leftArm, blinkingEyes, typingKeys } =
     parts;
@@ -51,6 +55,18 @@ export function createAvatarAnimation(parts: AvatarParts) {
     const left = Math.max(0, Math.sin(age * 14 + Math.PI)) ** 2 * activity;
     rightArm.hand.rotation.x = -right * 0.055;
     leftArm.hand.rotation.x = -left * 0.055;
+    // Each finger lifts off its key in turn while its hand is the busy one.
+    for (const [arm, busy, lead] of [
+      [rightArm, right, 0],
+      [leftArm, left, 1.3],
+    ] as const) {
+      for (const [index, finger] of (arm.fingers ?? []).entries()) {
+        finger.rotation.x =
+          -(Math.max(0, Math.sin(age * 23 + index * 1.9 + lead)) ** 2) *
+          0.2 *
+          Math.max(busy, activity * 0.35);
+      }
+    }
     for (const { key, side } of typingKeys) {
       const lift = side < 0 ? right : left;
       key.position.y = 0.013 - (activity - lift) * 0.0015;
@@ -65,11 +81,7 @@ export function createAvatarAnimation(parts: AvatarParts) {
     const age = elapsed - blinkStart;
     const closed =
       smoothstep(0, 0.065, age) * (1 - smoothstep(0.085, 0.19, age)) * motion;
-    for (const eye of blinkingEyes) {
-      eye.aperture.scale.y = Math.max(0.02, 1 - closed);
-      eye.aperture.visible = closed < 0.95;
-      eye.closed.visible = closed >= 0.95;
-    }
+    for (const eye of blinkingEyes) eye.lid.rotation.x = closed * LID_CLOSED;
   }
 
   return { startTyping, update };

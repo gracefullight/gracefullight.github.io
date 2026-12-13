@@ -108,8 +108,8 @@ export function createMouseModel(context: ModelContext) {
 
   function buildVerticalMouse(parent: THREE.Group) {
     const mouse = new THREE.Group();
-    mouse.position.set(-0.46, 1.528, 0.39);
-    mouse.scale.set(-0.88, 0.88, 0.88);
+    mouse.position.set(-0.36, 1.528, 0.45);
+    mouse.scale.set(-0.8, 0.8, 0.8);
     parent.add(mouse);
     const shell = material("#454b4e", { clearcoat: 0, roughness: 0.9 });
     const buttons = material("#303639", { clearcoat: 0, roughness: 0.85 });

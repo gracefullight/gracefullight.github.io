@@ -48,11 +48,6 @@ export function createScenePrimitives() {
   }
 
   const sphere = geometry("sphere", () => new THREE.SphereGeometry(1, 32, 24));
-  const box = geometry("box", () => new RoundedBoxGeometry(1, 1, 1, 5, 0.15));
-  const smallBox = geometry(
-    "small-box",
-    () => new RoundedBoxGeometry(1, 1, 1, 2, 0.15),
-  );
   const cylinder = geometry(
     "cylinder",
     () => new THREE.CylinderGeometry(1, 1, 1, 40),
@@ -74,23 +69,67 @@ export function createScenePrimitives() {
     return result;
   }
 
+  /**
+   * A box at its true size with a true edge radius, so a key and a desk leg
+   * do not share one stretched bevel.
+   */
   function rounded(
     parent: THREE.Object3D,
     surface: THREE.Material,
     position: Point,
-    scale: Point,
+    size: Point,
+    radius = Math.min(0.006, Math.min(...size) * 0.3),
   ) {
-    const small = Math.max(...scale) < 0.09;
-    const result = mesh(
-      parent,
-      small ? smallBox : box,
-      surface,
-      position,
-      scale,
+    const small = Math.max(...size) < 0.09;
+    const shape = geometry(
+      `box-${size.join("x")}-${radius}`,
+      () => new RoundedBoxGeometry(...size, small ? 1 : 3, radius),
     );
+    const result = mesh(parent, shape, surface, position);
     // Subpixel hardware still receives light without another shadow-map draw.
     result.castShadow = !small;
     return result;
+  }
+
+  /**
+   * A plate lying flat: rounded in plan, with a small bevel on its edges.
+   * Its uv runs in scene units across the top face.
+   */
+  function slab(
+    key: string,
+    width: number,
+    depth: number,
+    thickness: number,
+    corner: number,
+    bevel = Math.min(0.004, thickness * 0.3),
+  ) {
+    return geometry(key, () => {
+      const w = width / 2 - bevel;
+      const d = depth / 2 - bevel;
+      const r = Math.max(0.001, corner - bevel);
+      const outline = new THREE.Shape();
+      outline.moveTo(-w + r, -d);
+      outline.lineTo(w - r, -d);
+      outline.absarc(w - r, -d + r, r, -Math.PI / 2, 0, false);
+      outline.lineTo(w, d - r);
+      outline.absarc(w - r, d - r, r, 0, Math.PI / 2, false);
+      outline.lineTo(-w + r, d);
+      outline.absarc(-w + r, d - r, r, Math.PI / 2, Math.PI, false);
+      outline.lineTo(-w, -d + r);
+      outline.absarc(-w + r, -d + r, r, Math.PI, Math.PI * 1.5, false);
+      const result = new THREE.ExtrudeGeometry(outline, {
+        bevelEnabled: true,
+        bevelSegments: 3,
+        bevelSize: bevel,
+        bevelThickness: bevel,
+        curveSegments: 10,
+        depth: thickness - bevel * 2,
+        steps: 1,
+      });
+      result.translate(0, 0, -(thickness - bevel * 2) / 2);
+      result.rotateX(-Math.PI / 2);
+      return result;
+    });
   }
 
   function ellipsoid(
@@ -160,6 +199,8 @@ export function createScenePrimitives() {
     points: Point[],
     radii: number[],
     depth = 1,
+    segments = TUBE_SEGMENTS,
+    sides = TUBE_SIDES,
   ) {
     return geometry(key, () => {
       const path = new THREE.CatmullRomCurve3(
@@ -168,17 +209,17 @@ export function createScenePrimitives() {
         "catmullrom",
         0.3,
       );
-      const frames = path.computeFrenetFrames(TUBE_SEGMENTS, false);
+      const frames = path.computeFrenetFrames(segments, false);
       const vertices: number[] = [];
       const indices: number[] = [];
       const uvs: number[] = [];
       const offset = new THREE.Vector3();
-      for (let section = 0; section <= TUBE_SEGMENTS; section += 1) {
-        const t = section / TUBE_SEGMENTS;
+      for (let section = 0; section <= segments; section += 1) {
+        const t = section / segments;
         const center = path.getPointAt(t);
         const radius = sample(radii, t);
-        for (let side = 0; side <= TUBE_SIDES; side += 1) {
-          const angle = (side / TUBE_SIDES) * Math.PI * 2;
+        for (let side = 0; side <= sides; side += 1) {
+          const angle = (side / sides) * Math.PI * 2;
           offset
             .copy(frames.normals[section])
             .multiplyScalar(Math.cos(angle) * radius);
@@ -191,10 +232,10 @@ export function createScenePrimitives() {
             center.y + offset.y,
             center.z + offset.z,
           );
-          uvs.push(side / TUBE_SIDES, t);
-          if (section < TUBE_SEGMENTS && side < TUBE_SIDES) {
-            const a = section * (TUBE_SIDES + 1) + side;
-            const b = a + TUBE_SIDES + 1;
+          uvs.push(side / sides, t);
+          if (section < segments && side < sides) {
+            const a = section * (sides + 1) + side;
+            const b = a + sides + 1;
             indices.push(a, a + 1, b, b, a + 1, b + 1);
           }
         }
@@ -263,7 +304,6 @@ export function createScenePrimitives() {
 
   const surfaces = createSceneMaterials(material, textures);
   return {
-    box,
     curve,
     cylinder,
     ellipsoid,
@@ -277,6 +317,7 @@ export function createScenePrimitives() {
     rod,
     rounded,
     skeletons,
+    slab,
     sphere,
     surfaces,
     taperedTube,

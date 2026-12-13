@@ -8,8 +8,8 @@ export const PALETTE = {
   hair: "#1e2021",
   ink: "#303b3c",
   paper: "#dcd5c7",
-  shirt: "#15171a",
-  skin: "#dcb294",
+  shirt: "#17191c",
+  skin: "#dfab8c",
   skinShade: "#ba8c74",
   teal: "#557b73",
   wood: "#87735d",
@@ -27,7 +27,10 @@ export function createSceneMaterials(
     bumpMap: fabric.pores,
     bumpScale: 0.000_45,
     clearcoat: 0,
-    roughness: 0.78,
+    roughness: 0.62,
+    sheen: 0.25,
+    sheenColor: "#ffb199",
+    sheenRoughness: 0.6,
   });
   const skinShade = material(PALETTE.skinShade, { roughness: 0.8 });
   const hair = material(PALETTE.hair, {
@@ -46,7 +49,7 @@ export function createSceneMaterials(
     roughness: 0.74,
   });
   const hairPart = material("#111314", { clearcoat: 0, roughness: 0.9 });
-  const deskTop = material("#dfcbaa", {
+  const deskTop = material("#dcccb2", {
     bumpMap: fabric.oak,
     bumpScale: 0.0012,
     clearcoat: 0.12,
@@ -63,9 +66,9 @@ export function createSceneMaterials(
     bumpScale: 0.0008,
     clearcoat: 0,
     map: fabric.jersey,
-    roughness: 0.94,
-    sheen: 0.22,
-    sheenColor: "#858d94",
+    roughness: 0.92,
+    sheen: 0.32,
+    sheenColor: "#8f97a0",
     sheenRoughness: 0.95,
   });
   const shirtRib = material("#272a2d", { clearcoat: 0, roughness: 0.97 });
