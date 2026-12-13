@@ -285,9 +285,9 @@ export function createPropModels(context: ModelContext) {
 
   function buildRug() {
     const rug = new THREE.Group();
-    rug.position.set(0.05, 0, 0.24);
-    const width = 2.34;
-    const depth = 1.72;
+    rug.position.set(0.05, 0, 0.2);
+    const width = 1.82;
+    const depth = 1.38;
     const weave = canvasTexture(1024, 752, drawRug);
     const loops = canvasTexture(
       64,
@@ -307,7 +307,7 @@ export function createPropModels(context: ModelContext) {
     );
     loops.wrapS = THREE.RepeatWrapping;
     loops.wrapT = THREE.RepeatWrapping;
-    loops.repeat.set(46, 34);
+    loops.repeat.set(40, 30);
     const pile = material("#ffffff", {
       bumpMap: loops,
       bumpScale: 0.004,
@@ -394,7 +394,7 @@ export function createPropModels(context: ModelContext) {
 
   function buildFloorPlant() {
     const plant = new THREE.Group();
-    plant.position.set(-1.5, 0, -0.36);
+    plant.position.set(-1.4, 0, -0.4);
     plant.rotation.y = 0.5;
     contact(plant, 0.34);
     const glaze = material("#5b524b", {
@@ -504,7 +504,7 @@ export function createPropModels(context: ModelContext) {
         at: tip,
         heading: outward.clone().add(new THREE.Vector3(0, lift, 0)),
         length:
-          0.31 + (1 - Math.abs(t - 0.55)) * 0.13 + random(tier + 40) * 0.04,
+          0.26 + (1 - Math.abs(t - 0.55)) * 0.1 + random(tier + 40) * 0.03,
         roll: (random(tier + 20) - 0.5) * 0.5,
         shade: 0.82 + random(tier + 60) * 0.3,
       });
