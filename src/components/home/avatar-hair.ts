@@ -108,8 +108,8 @@ export function createHairModel(context: ModelContext) {
   }
 
   function buildShell() {
-    const turns = 256;
-    const rows = 100;
+    const turns = 208;
+    const rows = 72;
     const vertices: number[] = [];
     const colors: number[] = [];
     const uvs: number[] = [];

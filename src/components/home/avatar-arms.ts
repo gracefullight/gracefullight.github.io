@@ -172,7 +172,7 @@ export function createArmModel(context: ModelContext) {
   }
 
   function buildPalmGeometry() {
-    const resolution = 58;
+    const resolution = 46;
     const field = new MarchingCubes(resolution, skin, false, false, 60_000);
     field.isolation = 0;
     const half: Point = [0.085, 0.04, 0.095];

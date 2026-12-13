@@ -72,8 +72,8 @@ export function createHeadModel(context: ModelContext) {
   const lidEdge = material("#3a2a25", { clearcoat: 0, roughness: 0.8 });
 
   function buildFace() {
-    const rows = 160;
-    const turns = 184;
+    const rows = 128;
+    const turns = 152;
     const vertices: number[] = [];
     const colors: number[] = [];
     const uvs: number[] = [];
@@ -111,7 +111,7 @@ export function createHeadModel(context: ModelContext) {
 
   /** An ear grown from a distance field: rim, inner fold, bowl and lobe. */
   function buildEar() {
-    const resolution = 44;
+    const resolution = 36;
     const field = new MarchingCubes(resolution, skin, false, false, 30_000);
     field.isolation = 0;
     const size: Point = [0.06, 0.15, 0.1];

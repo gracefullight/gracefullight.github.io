@@ -975,6 +975,8 @@ export function createSetDressing(
         .multiplyScalar(Math.max(0.0001, easeOutBack(amount)));
       if (amount >= 1) growing.splice(index, 1);
     }
+    // True while a piece is still arriving or growing.
+    return growing.length > 0 || queue.length > 0;
   }
 
   function dispose() {

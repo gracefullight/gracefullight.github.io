@@ -36,8 +36,6 @@ export function createScenePrimitives() {
     options: THREE.MeshPhysicalMaterialParameters = {},
   ) {
     const result = new THREE.MeshPhysicalMaterial({
-      clearcoat: 0.12,
-      clearcoatRoughness: 0.65,
       color,
       metalness: 0,
       roughness: 0.57,

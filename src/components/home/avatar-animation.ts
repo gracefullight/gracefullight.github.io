@@ -39,8 +39,10 @@ export function createAvatarAnimation(parts: AvatarParts) {
     head.rotation.x = pointerY * 0.09 * motion;
     head.rotation.z = -0.025;
     figure.rotation.y = -0.12;
-    animateTyping(motion);
+    const typing = animateTyping(motion);
     animateBlink(motion);
+    // True while something that casts a shadow is moving.
+    return typing > 0;
   }
 
   function animateTyping(motion: number) {
@@ -71,6 +73,7 @@ export function createAvatarAnimation(parts: AvatarParts) {
       const lift = side < 0 ? right : left;
       key.position.y = 0.013 - (activity - lift) * 0.0015;
     }
+    return activity;
   }
 
   function animateBlink(motion: number) {

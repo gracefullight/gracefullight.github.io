@@ -25,6 +25,8 @@ export type HeroSceneOptions = {
 };
 
 const RISER_SCALE = 0.78;
+/** Seconds between shadow redraws while the scene is otherwise still. */
+const SHADOW_REFRESH = 0.5;
 
 /** Ground shadow strength per theme, and where it fades out (plane units). */
 const GROUND_SHADOW = {
@@ -56,6 +58,9 @@ export function createHeroScene(
   renderer.toneMappingExposure = 1.02;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // Most frames nothing that casts a shadow has moved; the map is redrawn
+  // only when something has.
+  renderer.shadowMap.autoUpdate = false;
 
   const scene = new THREE.Scene();
   const context = createScenePrimitives();
@@ -89,6 +94,7 @@ export function createHeroScene(
   let elapsed = 0;
   let pendingTyping = false;
   let lastTyping = 0;
+  let shadowDue = 0;
   let state: HeroSceneState = {
     dark: false,
     pointerX: 0,
@@ -314,13 +320,21 @@ export function createHeroScene(
     groundShadow.opacity = state.dark
       ? GROUND_SHADOW.dark
       : GROUND_SHADOW.light;
-    avatarAnimation.update(
+    const turning =
+      Math.abs(state.pointerX - smoothed.pointerX) +
+        Math.abs(state.pointerY - smoothed.pointerY) >
+      0.002;
+    const typing = avatarAnimation.update(
       elapsed,
       motion,
       smoothed.pointerX,
       smoothed.pointerY,
     );
-    dressing.update(delta, motion);
+    const arriving = dressing.update(delta, motion);
+    if (typing || arriving || turning || elapsed >= shadowDue) {
+      renderer.shadowMap.needsUpdate = true;
+      shadowDue = elapsed + SHADOW_REFRESH;
+    }
     positionCamera(motion);
     renderer.render(scene, camera);
   }
