@@ -5,7 +5,7 @@ import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { sample, smoothstep } from "./scene-primitives";
 export function createClothingModel(context: ModelContext) {
   const { geometry, material, mesh, rounded, curve, ring, loft } = context;
-  const { skin, shirt, shirtRib, denim, wool, shoeSole, shoeLace, shoeTrim } =
+  const { shirt, shirtRib, denim, wool, shoeSole, shoeLace, shoeTrim } =
     context.surfaces;
   const denimThread = material("#718b9b", { clearcoat: 0, roughness: 1 });
   const shoeThread = material("#686c6c", { clearcoat: 0, roughness: 1 });
@@ -64,7 +64,8 @@ export function createClothingModel(context: ModelContext) {
     const shoe = new THREE.Group();
     shoe.position.set(side * 0.19, 0.032, 0.09);
     shoe.rotation.y = side * 0.06;
-    shoe.scale.set(0.88, 0.92, 0.92);
+    // A real last is about two and a half times longer than it is wide.
+    shoe.scale.set(0.7, 0.84, 0.9);
     parent.add(shoe);
     const sole = loft(
       "shoe-sole",
@@ -326,41 +327,108 @@ export function createClothingModel(context: ModelContext) {
     }
   }
 
+  /** Shirt rings from hem to collar: y, half width, half depth, centre z. */
+  const SHIRT: [number, number, number, number][] = [
+    [-0.43, 0.262, 0.166, 0.004],
+    [-0.4, 0.262, 0.165, 0.004],
+    [-0.27, 0.256, 0.158, 0.002],
+    [-0.1, 0.268, 0.158, 0],
+    [0.06, 0.292, 0.166, 0.004],
+    [0.17, 0.3, 0.162, 0.002],
+    [0.25, 0.298, 0.142, -0.004],
+    [0.305, 0.25, 0.126, -0.006],
+    [0.35, 0.172, 0.116, -0.004],
+    [0.385, 0.128, 0.112, -0.002],
+    [0.402, 0.114, 0.108, 0.002],
+  ];
+
+  function buildShirtGeometry() {
+    const levels = 120;
+    const sides = 112;
+    const outline = new THREE.CatmullRomCurve3(
+      SHIRT.map(([y, width, depth]) => new THREE.Vector3(width, y, depth)),
+      false,
+      "centripetal",
+    );
+    const centres = SHIRT.map((ring) => ring[3]);
+    const vertices: number[] = [];
+    const uvs: number[] = [];
+    const indices: number[] = [];
+    for (let level = 0; level <= levels; level += 1) {
+      const t = level / levels;
+      const ring = outline.getPoint(t);
+      const y = ring.y;
+      for (let side = 0; side < sides; side += 1) {
+        const angle = (side / sides) * Math.PI * 2;
+        const cosine = Math.cos(angle);
+        const sine = Math.sin(angle);
+        const x = Math.sign(cosine) * Math.abs(cosine) ** 0.78 * ring.x;
+        const front = Math.max(sine, 0);
+        const back = Math.max(-sine, 0);
+        // The body underneath: chest in front, shoulder blades behind.
+        const body =
+          0.012 *
+            front *
+            Math.exp(
+              -(((Math.abs(x) - 0.115) / 0.09) ** 2) - ((y - 0.1) / 0.1) ** 2,
+            ) +
+          0.008 *
+            back *
+            Math.exp(
+              -(((Math.abs(x) - 0.13) / 0.08) ** 2) - ((y - 0.14) / 0.11) ** 2,
+            ) -
+          0.007 *
+            back *
+            Math.exp(-((x / 0.035) ** 2)) *
+            smoothstep(-0.3, 0.1, y);
+        // Cloth: pulls from the armpits, bunches at the waist, hangs at the hem.
+        const pull =
+          Math.sin(Math.abs(x) * 44 - y * 30) *
+          0.0065 *
+          Math.exp(
+            -(((Math.abs(x) - 0.2) / 0.09) ** 2) - ((y - 0.07) / 0.11) ** 2,
+          );
+        const bunch =
+          Math.sin(y * 78 + Math.sin(x * 11 + back * 2) * 1.7) *
+          0.006 *
+          smoothstep(-0.42, -0.34, y) *
+          (1 - smoothstep(-0.26, -0.12, y));
+        const drape =
+          Math.sin(angle * 7 + 0.6) * 0.007 * (1 - smoothstep(-0.43, -0.3, y));
+        const swell =
+          1 + (body + pull + bunch + drape) / Math.max(ring.z, 0.05);
+        vertices.push(
+          x * (1 + (pull + bunch + drape) / Math.max(ring.x, 0.05)),
+          y,
+          Math.sign(sine) * Math.abs(sine) ** 0.78 * ring.z * swell +
+            sample(centres, t),
+        );
+        uvs.push((side / sides) * 2, t * 2);
+        if (level < levels) {
+          const next = (side + 1) % sides;
+          const a = level * sides + side;
+          const b = level * sides + next;
+          indices.push(a, a + sides, b, b, a + sides, b + sides);
+        }
+      }
+    }
+    const shape = new THREE.BufferGeometry();
+    shape.setAttribute(
+      "position",
+      new THREE.Float32BufferAttribute(vertices, 3),
+    );
+    shape.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+    shape.setIndex(indices);
+    shape.computeVertexNormals();
+    return shape;
+  }
+
   function buildTorso(parent: THREE.Group) {
     const torso = new THREE.Group();
     torso.position.set(0, 1.67, -0.075);
     torso.rotation.x = 0.035;
     parent.add(torso);
-    const body = loft(
-      "crew-neck-tshirt",
-      [
-        [-0.42, 0.001, 0.001],
-        [-0.4, 0.27, 0.155],
-        [-0.25, 0.275, 0.16],
-        [0.07, 0.3, 0.17],
-        [0.25, 0.33, 0.155],
-        [0.34, 0.29, 0.135],
-        [0.41, 0.1, 0.085],
-        [0.42, 0.001, 0.001],
-      ],
-      0.8,
-    );
-    const positions = body.getAttribute("position");
-    for (let vertex = 0; vertex < positions.count; vertex += 1) {
-      const x = positions.getX(vertex);
-      const y = positions.getY(vertex);
-      const z = positions.getZ(vertex);
-      const hem = Math.exp(-((y + 0.31) ** 2) / 0.018);
-      const underarm = Math.exp(-((y - 0.12) ** 2) / 0.014);
-      const fold =
-        Math.sin(x * 28 + y * 17) * hem * 0.0035 +
-        Math.sin(Math.abs(x) * 37 + y * 25) * underarm * 0.0025;
-      positions.setZ(
-        vertex,
-        z + Math.sign(z) * fold * Math.min(1, Math.abs(z) / 0.07),
-      );
-    }
-    body.computeVertexNormals();
+    const body = geometry("crew-neck-tshirt", buildShirtGeometry);
     mesh(torso, body, shirt);
     const surface = new THREE.Mesh(body, shirt);
     surface.updateMatrixWorld(true);
@@ -371,45 +439,56 @@ export function createClothingModel(context: ModelContext) {
         x,
         y,
         (ray.intersectObject(surface)[0]?.point.z ?? front * 0.15) +
-          front * 0.001,
+          front * 0.0012,
       ];
     };
     for (const front of [-1, 1]) {
-      for (const y of [-0.373, -0.362]) {
+      // Twin-needle hem.
+      for (const y of [-0.405, -0.394]) {
         const hem: Point[] = [];
-        for (let step = 0; step <= 20; step += 1) {
-          hem.push(shirtPoint(-0.25 + (step / 20) * 0.5, y, front));
+        for (let step = 0; step <= 28; step += 1) {
+          hem.push(shirtPoint(-0.24 + (step / 28) * 0.48, y, front));
         }
         seam(torso, shirtRib, hem, 0.0009);
       }
+      // Shoulder seams, set slightly forward of the ridge.
       for (const side of [-1, 1]) {
         seam(
           torso,
           shirtRib,
-          [
-            shirtPoint(side * 0.09, 0.383, front),
-            shirtPoint(side * 0.16, 0.362, front),
-            shirtPoint(side * 0.23, 0.329, front),
-            shirtPoint(side * 0.284, 0.277, front),
-          ],
+          [0.112, 0.17, 0.23, 0.285].map(
+            (x, index): Point =>
+              shirtPoint(side * x, [0.372, 0.345, 0.312, 0.268][index], front),
+          ),
           0.001,
         );
       }
     }
-    const collar = ring(torso, shirtRib, 0.089, 0.009, [0, 0.387, 0]);
-    collar.rotation.x = Math.PI / 2;
-    collar.scale.y = 0.9;
-    const collarStitch = ring(torso, shirtRib, 0.102, 0.001, [0, 0.375, 0]);
-    collarStitch.rotation.x = Math.PI / 2;
-    collarStitch.scale.y = 0.9;
+    // Ribbed crew collar with its cover-stitch.
+    const collar = geometry("shirt-collar", () => {
+      const band = new THREE.TorusGeometry(0.117, 0.0105, 12, 72);
+      const positions = band.getAttribute("position");
+      for (let i = 0; i < positions.count; i += 1) {
+        const angle = Math.atan2(positions.getY(i), positions.getX(i));
+        const rib = 1 + Math.sin(angle * 64) * 0.012;
+        positions.setXYZ(
+          i,
+          positions.getX(i) * rib,
+          positions.getY(i) * rib * 0.95,
+          positions.getZ(i),
+        );
+      }
+      band.rotateX(Math.PI / 2);
+      band.computeVertexNormals();
+      return band;
+    });
+    // The neckline dips at the throat and rides up at the nape.
+    const neckline = mesh(torso, collar, shirtRib, [0, 0.398, 0.004]);
+    neckline.rotation.x = 0.16;
+    const collarStitch = ring(torso, shirtRib, 0.133, 0.001, [0, 0.39, 0.004]);
+    collarStitch.rotation.x = Math.PI / 2 + 0.16;
+    collarStitch.scale.y = 0.95;
     collarStitch.castShadow = false;
-    const neck = loft("neck", [
-      [2.02, 0.095, 0.079, -0.05],
-      [2.08, 0.088, 0.076, -0.05],
-      [2.15, 0.078, 0.073, -0.045],
-      [2.23, 0.087, 0.08, -0.04],
-    ]);
-    mesh(parent, neck, skin);
     return torso;
   }
 

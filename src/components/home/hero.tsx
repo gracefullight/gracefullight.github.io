@@ -2,7 +2,6 @@ import type { PointerEvent } from "react";
 import type { HeroSceneState } from "./hero-scene";
 
 import { useColorMode } from "@docusaurus/theme-common";
-import useBaseUrl from "@docusaurus/useBaseUrl";
 import { useEffect, useRef, useState } from "react";
 import HeroRays from "./hero-rays";
 import HomeIcon from "./home-icon";
@@ -22,7 +21,6 @@ export default function Hero() {
     typing: 0,
   });
   const [ready, setReady] = useState(false);
-  const baseUrl = useBaseUrl("/");
   const { colorMode } = useColorMode();
   stateRef.current.dark = colorMode === "dark";
 
@@ -87,7 +85,6 @@ export default function Hero() {
       .then(({ createHeroScene }) => {
         if (disposed) return;
         scene = createHeroScene(canvas, {
-          baseUrl,
           onAssetLoaded: () => {
             // A running loop picks new props up; a paused one needs a frame.
             if (motion.matches || !frame) renderOnce();
@@ -112,7 +109,7 @@ export default function Hero() {
       motion.removeEventListener("change", updateMotion);
       scene?.dispose();
     };
-  }, [baseUrl]);
+  }, []);
 
   const resetPointer = () => {
     stateRef.current.pointerX = 0;

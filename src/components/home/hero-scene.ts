@@ -4,9 +4,9 @@ import { createAvatarAnimation } from "./avatar-animation";
 import { createArmModel } from "./avatar-arms";
 import { createClothingModel } from "./avatar-clothing";
 import { createHeadModel } from "./avatar-head";
-import { createPolyforkDressing } from "./polyfork-props";
 import { batchSceneDetails } from "./scene-batching";
 import { createScenePrimitives } from "./scene-primitives";
+import { createPropModels, createSetDressing } from "./scene-props";
 import { createMouseModel } from "./vertical-mouse";
 import { createWorkstationModel } from "./workstation-model";
 
@@ -20,11 +20,13 @@ export type HeroSceneState = {
 };
 
 export type HeroSceneOptions = {
-  /** Site base URL, used to resolve the self-hosted models. */
-  baseUrl: string;
-  /** Fires as streamed set dressing arrives, so a paused owner can redraw. */
+  /** Fires as set dressing arrives, so a paused owner can redraw. */
   onAssetLoaded?: () => void;
 };
+
+const RISER_SCALE = 0.78;
+/** Seconds between shadow redraws while the scene is otherwise still. */
+const SHADOW_REFRESH = 0.5;
 
 /** Ground shadow strength per theme, and where it fades out (plane units). */
 const GROUND_SHADOW = {
@@ -38,7 +40,7 @@ const GROUND_SHADOW = {
 /** Its owner supplies the animation frame and size events. */
 export function createHeroScene(
   canvas: HTMLCanvasElement,
-  { baseUrl, onAssetLoaded }: HeroSceneOptions,
+  { onAssetLoaded }: HeroSceneOptions,
 ) {
   const renderer = new THREE.WebGLRenderer({
     alpha: true,
@@ -51,10 +53,14 @@ export function createHeroScene(
     Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.5 : 2);
   renderer.setPixelRatio(pixelRatio());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  // Neutral keeps skin, denim and wood at the colours they were given.
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.02;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // Most frames nothing that casts a shadow has moved; the map is redrawn
+  // only when something has.
+  renderer.shadowMap.autoUpdate = false;
 
   const scene = new THREE.Scene();
   const context = createScenePrimitives();
@@ -71,13 +77,14 @@ export function createHeroScene(
     typingKeys,
   } = createWorkstationModel(context);
   const { buildVerticalMouse } = createMouseModel(context);
+  const props = createPropModels(context);
 
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
   const room = new RoomEnvironment();
   const environmentGenerator = new THREE.PMREMGenerator(renderer);
   const environment = environmentGenerator.fromScene(room, 0.065);
   scene.environment = environment.texture;
-  scene.environmentIntensity = 0.65;
+  scene.environmentIntensity = 0.5;
   room.dispose();
   environmentGenerator.dispose();
 
@@ -87,6 +94,7 @@ export function createHeroScene(
   let elapsed = 0;
   let pendingTyping = false;
   let lastTyping = 0;
+  let shadowDue = 0;
   let state: HeroSceneState = {
     dark: false,
     pointerX: 0,
@@ -96,29 +104,29 @@ export function createHeroScene(
   };
   const smoothed = { pointerX: 0, pointerY: 0 };
 
-  scene.add(new THREE.HemisphereLight("#fff7e9", "#a7b5ad", 0.85));
+  scene.add(new THREE.HemisphereLight("#fff1e0", "#7f8a88", 0.32));
   // The page's light beam enters from the top right, so the key light sits up
   // and to the right of the camera and throws shadows down and to the left.
-  const key = new THREE.DirectionalLight("#fff2de", 2.6);
+  const key = new THREE.DirectionalLight("#ffeeda", 2.9);
   key.position.set(4.3, 9.2, 2.3);
   key.castShadow = true;
   const shadowResolution = window.innerWidth < 768 ? 1024 : 2048;
   key.shadow.mapSize.set(shadowResolution, shadowResolution);
   key.target.position.set(-0.3, 1.25, 0);
-  key.shadow.camera.left = -2.6;
-  key.shadow.camera.right = 2.6;
-  key.shadow.camera.top = 2.6;
-  key.shadow.camera.bottom = -2.6;
+  key.shadow.camera.left = -2.3;
+  key.shadow.camera.right = 2.1;
+  key.shadow.camera.top = 2.2;
+  key.shadow.camera.bottom = -2.2;
   key.shadow.camera.near = 0.5;
   key.shadow.camera.far = 18;
   key.shadow.normalBias = 0.008;
   key.shadow.bias = -0.0002;
-  key.shadow.radius = 4;
+  key.shadow.radius = 3;
   scene.add(key, key.target);
-  const rim = new THREE.DirectionalLight("#e6f2ed", 1.6);
+  const rim = new THREE.DirectionalLight("#d9e6f7", 1.7);
   rim.position.set(-4, 3, -3.5);
   scene.add(rim);
-  const fill = new THREE.DirectionalLight("#ffffff", 0.5);
+  const fill = new THREE.DirectionalLight("#f3f6ff", 0.45);
   fill.position.set(-2, 3, 5);
   scene.add(fill);
 
@@ -199,8 +207,14 @@ export function createHeroScene(
   const rightArm = buildArm(figure, -1);
   buildWatch(rightArm.hand);
   const leftArm = buildArm(figure, 1);
-  buildLaptopStand(figure);
-  buildLaptop(figure);
+  // The riser and laptop are authored large; this brings them to true scale
+  // against the desk they stand on.
+  const riser = new THREE.Group();
+  riser.scale.setScalar(RISER_SCALE);
+  riser.position.set(0, 1.528 * (1 - RISER_SCALE), 0.72 * (1 - RISER_SCALE));
+  figure.add(riser);
+  buildLaptopStand(riser);
+  buildLaptop(riser);
   buildMagicKeyboard(figure);
   buildVerticalMouse(figure);
   const avatarAnimation = createAvatarAnimation({
@@ -216,14 +230,25 @@ export function createHeroScene(
   batchSceneDetails(world, new Set(typingKeys.map(({ key }) => key)), (shape) =>
     geometries.set(shape.uuid, shape),
   );
-  const dressing = createPolyforkDressing(
-    world,
-    baseUrl,
-    { geometries, materials },
-    () => {
-      if (!disposed) onAssetLoaded?.();
-    },
-  );
+  // Contact shadows where the desk hardware and his shoes meet a surface.
+  for (const [x, z, width, depth] of [
+    [0, 0.72, 0.5, 0.38],
+    [0.022, 0.47, 0.5, 0.22],
+    [-0.36, 0.45, 0.2, 0.26],
+  ]) {
+    props.contact(figure, 0.5, [x, 1.5285, z]).scale.set(width, depth, 1);
+  }
+  for (const side of [-1, 1]) {
+    props
+      .contact(figure, 0.5, [side * 0.19, 0.027, 0.1])
+      .scale.set(0.4, 0.62, 1);
+    props
+      .contact(figure, 0.5, [side * 0.61, 0.027, 0.5])
+      .scale.set(0.3, 0.95, 1);
+  }
+  const dressing = createSetDressing(world, props, () => {
+    if (!disposed) onAssetLoaded?.();
+  });
   const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   for (const texture of textures) texture.anisotropy = anisotropy;
 
@@ -295,13 +320,21 @@ export function createHeroScene(
     groundShadow.opacity = state.dark
       ? GROUND_SHADOW.dark
       : GROUND_SHADOW.light;
-    avatarAnimation.update(
+    const turning =
+      Math.abs(state.pointerX - smoothed.pointerX) +
+        Math.abs(state.pointerY - smoothed.pointerY) >
+      0.002;
+    const typing = avatarAnimation.update(
       elapsed,
       motion,
       smoothed.pointerX,
       smoothed.pointerY,
     );
-    dressing.update(delta, motion);
+    const arriving = dressing.update(delta, motion);
+    if (typing || arriving || turning || elapsed >= shadowDue) {
+      renderer.shadowMap.needsUpdate = true;
+      shadowDue = elapsed + SHADOW_REFRESH;
+    }
     positionCamera(motion);
     renderer.render(scene, camera);
   }
