@@ -394,7 +394,7 @@ export function createPropModels(context: ModelContext) {
 
   function buildFloorPlant() {
     const plant = new THREE.Group();
-    plant.position.set(-1.4, 0, -0.4);
+    plant.position.set(-1.33, 0, -0.42);
     plant.rotation.y = 0.5;
     contact(plant, 0.34);
     const glaze = material("#5b524b", {
@@ -504,7 +504,8 @@ export function createPropModels(context: ModelContext) {
         at: tip,
         heading: outward.clone().add(new THREE.Vector3(0, lift, 0)),
         length:
-          0.26 + (1 - Math.abs(t - 0.55)) * 0.1 + random(tier + 40) * 0.03,
+          (0.26 + (1 - Math.abs(t - 0.55)) * 0.1 + random(tier + 40) * 0.03) *
+          (1.08 - 0.3 * t),
         roll: (random(tier + 20) - 0.5) * 0.5,
         shade: 0.82 + random(tier + 60) * 0.3,
       });
