@@ -20,11 +20,10 @@ export default function BlogListPageWrapper(props: Props) {
     return <BlogListPage {...props} />;
   }
 
+  // The site title is appended as " | gracefullight.dev", giving a
+  // 33-character <title>; Naver asks for 40 or fewer.
   return (
-    <Layout
-      description={profile.intro}
-      title="Eunkwang Shin | Software Engineer"
-    >
+    <Layout description={profile.metaDescription} title={profile.name}>
       <BlogListPageStructuredData {...props} />
       <div className={styles.home}>
         {/* biome-ignore lint/correctness/useUniqueElementIds: This page renders once; the ID is a public navigation anchor. */}

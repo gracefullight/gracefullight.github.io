@@ -4,6 +4,9 @@ export const profile = {
   intro:
     "Software engineer with 10+ years of production experience, now studying a Master of AI at UTS in Sydney.",
   linkedin: "https://www.linkedin.com/in/gracefullight/",
+  // Search-result copy; Naver asks for 80 characters or fewer.
+  metaDescription:
+    "Software engineer with 10+ years in production, studying a Master of AI at UTS.",
   name: "Eunkwang Shin",
 };
 
