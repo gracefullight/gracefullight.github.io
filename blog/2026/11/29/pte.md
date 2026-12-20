@@ -278,7 +278,7 @@ E: End on Goodwill 감사 인사로 긍정적 마무리
 - 최대 300단어, 10m 내
 - 단어 수 5-75 단어
 - 정확히 한 문장
-- 연결어 적절히 사용 (and, therefore, furthermore, although, because, however, whereas. consequently)
+- 연결어 적절히 사용 (and, so, therefore, although, because, however, whereas, consequently, furthermore)
 - 문법 정확성, 어휘 적절성
 - 문장을 복사해서 *불필요 정보를 제거*하고 *자연스럽고 논리적*으로 약간 변형
 
@@ -293,6 +293,10 @@ E: End on Goodwill 감사 인사로 긍정적 마무리
 4. 최종 점검
   - 단어 수, 문법, 문장 하나
 ```
+
+1. 문단에서 핵심 문장을 뽑아야한다.
+2. 핵심 문장으로 깔끔한 문장을 만들어야한다.
+3. 오타가 없어야한다.
 
 ## WE
 
